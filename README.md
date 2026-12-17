@@ -1,39 +1,43 @@
-# All.3 — AI Workspace
+# All.3 — Independent AI Workspace
 
-All.3 is an independent, mobile-friendly AI workspace prototype with a public interface for AI chat, image generation, video generation, voice/audio, research and connectors.
+All.3 is a mobile-friendly, provider-independent AI workspace prototype. The goal is one place for AI chat, image/video/audio creation, research, file workflows and connectors, with open-source models prioritised to keep costs controllable.
 
-## Current status
+## Included in this repository
 
-The current commit contains a **front-end prototype**. Navigation and demo interactions work, but live AI inference, image/video/audio generation, web research and third-party connectors are not connected yet. The interface clearly labels these as not configured.
+- AI Assistant interface with chat composer and starter prompts
+- Image Studio prompt builder
+- Video Studio prompt builder
+- Voice & Audio workspace
+- Research Hub
+- Connector Hub (Google Drive, GitHub, Gmail, Calendar, Notion and MCP/custom API placeholders)
+- Model Hub for language, image, video and audio model adapters
+- Responsive layout for mobile and desktop
 
-## Front-end files
+## Honest implementation status
 
-- `index.html` — workspace structure and views
-- `styles.css` — responsive dark interface
-- `app.js` — navigation and prototype interactions
+This is a **front-end prototype**, not a production AI service yet. The UI navigation works, but live model inference, generated media, research search, OAuth connections, file storage, accounts and secure chat history are not implemented. No API keys are included and no paid generation is enabled.
 
-## Publish the front end with GitHub Pages
+## Publish with GitHub Pages
 
-1. Open repository **Settings → Pages**.
-2. Under Build and deployment, choose **Deploy from a branch**.
-3. Select `main` and `/ (root)`, then Save.
-4. Wait for GitHub Pages to publish the site.
+A GitHub Actions workflow in `.github/workflows/deploy.yml` publishes the static site from the `main` branch. After the first workflow run succeeds, the public site should be available at:
 
-GitHub Pages hosts only this static front end. It does not run the AI backend or protect provider secrets.
+`https://bhoju001.github.io/All.3-/`
 
-## Next engineering milestones
+If GitHub Pages is not enabled for the repository, enable it in **Settings → Pages → Build and deployment → GitHub Actions**. The workflow may request Pages enablement automatically; repository permissions can still require owner action.
 
-1. **Backend + model gateway:** server-side API for chat, streaming, model selection, provider adapters, quotas and abuse protection. Never put API keys in browser JavaScript or public repository files.
-2. **Anonymous session privacy:** cryptographically random session cookies with HttpOnly, Secure and SameSite settings. Enforce ownership on every conversation, file and connector request. Add rate limits, retention controls and safe logging. Clearing browser data may end an anonymous session; this is not a promise of absolute privacy.
-3. **Image/video/audio providers:** server-side adapters, job status, file storage and cost controls. Generation may incur costs.
-4. **Connectors:** OAuth flows, encrypted server-side token storage, least-privilege scopes, disconnect/revoke flows and per-session/account isolation. Planned: Google Drive, Gmail, Google Calendar, GitHub, Notion and MCP-compatible tools.
-5. **Research + files:** search provider, citations, secure uploads, document parsing and permission checks.
-6. **Production readiness:** HTTPS, CSRF protections, CORS allowlists, validation, content safety, monitoring, backups and security review.
+## Architecture roadmap
 
-## Privacy
+1. **Backend gateway:** Node.js or Python API, provider adapters, streaming, model routing, quotas, abuse protection and request validation.
+2. **GPT-style assistant layer:** conversation orchestration, tool calling, multimodal inputs, file analysis, optional memory and citations. This is a capability roadmap, not a claim of parity with proprietary models.
+3. **Open-source first:** connect language/image/video/audio models through swappable inference adapters. Open weights do not make hosted GPU compute, storage or bandwidth free.
+4. **Media jobs:** asynchronous job queue, progress/status polling, output storage, retention and per-user cost limits.
+5. **Connectors:** OAuth authorization, encrypted server-side token storage, least-privilege scopes, revoke/disconnect and strict user/session isolation.
+6. **Security:** HTTPS, HttpOnly/Secure/SameSite session cookies, CSRF protection, CORS allowlists, rate limiting, secret management, audit-safe logs and security testing.
 
-The current UI runs in the visitor's browser and has no account login. It does not yet provide server-backed chat history or account connectors. A production no-signup product still needs secure session management and strict isolation between visitors. Do not claim private account data is protected until the backend and authorization tests exist.
+## Privacy and security
+
+The current front end does not require login and does not send chat prompts to a model. It has no server-backed accounts or private history. A public static website cannot securely store provider secrets. Never put API keys, passwords or OAuth tokens in HTML, JavaScript or GitHub commits. Production connectors must be authorized by the user and handled on a secure backend.
 
 ## License
 
-No license has been added yet. Repository visibility does not automatically grant permission to reuse the code.
+No open-source license has been added. Public visibility does not by itself grant reuse rights.
