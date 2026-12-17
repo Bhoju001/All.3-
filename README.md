@@ -11,6 +11,7 @@ All.3 is a mobile-friendly, provider-independent AI workspace prototype. The goa
 - Research Hub
 - Connector Hub (Google Drive, GitHub, Gmail, Calendar, Notion and MCP/custom API placeholders)
 - Model Hub for language, image, video and audio model adapters
+- AI Agents workspace for creating and managing agent profiles
 - Responsive layout for mobile and desktop
 
 ## Honest implementation status
@@ -41,3 +42,8 @@ The current front end does not require login and does not send chat prompts to a
 ## License
 
 No open-source license has been added. Public visibility does not by itself grant reuse rights.
+
+
+## AI Agents
+
+The AI Agents screen lets you create and delete as many agent profiles as browser storage can support. Profiles are saved locally in that browser. **Agents do not execute tasks yet**: orchestration, parallel execution, model/tool permissions, shared memory, run history and backend persistence require future backend work. There is no infinite compute; actual runs must respect provider quotas, safety limits and cost controls.
